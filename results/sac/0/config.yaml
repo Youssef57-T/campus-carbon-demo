@@ -1,0 +1,65 @@
+experiment: sac
+paths:
+  results: results
+dataset:
+  schema: citylearn_challenge_2023_phase_3_1
+  key: primary
+  buildings: null
+  simulate_power_outage: false
+  start_date: '2021-06-01'
+periods:
+  train:
+  - 0
+  - 1295
+  validation:
+  - 1296
+  - 1463
+  test:
+  - 1464
+  - 2207
+  normalization:
+  - 0
+  - 1295
+env:
+  central_agent: true
+  episode_time_steps: 168
+  random_episode_split: true
+  rolling_episode_split: true
+  energy_provenance: false
+  hvac_action: residual
+reward:
+  alpha: auto
+  lam: 1.0
+  beta: 2.0
+  mu: 0.01
+  scale: 1.0
+gamma: 0.99
+seeds:
+- 0
+- 1
+- 2
+evaluation:
+  split: test
+  comfort_band: 2.0
+  discomfort_budget_pp: 5.0
+train:
+  torch_threads: 1
+  n_envs: 1
+  eval_freq: 10000
+  total_timesteps: 150000
+algo: SAC
+policy_kwargs:
+  net_arch:
+  - 256
+  - 256
+hyperparams:
+  learning_rate: 0.0003
+  buffer_size: 200000
+  learning_starts: 2000
+  batch_size: 256
+  tau: 0.005
+  train_freq: 1
+  gradient_steps: 1
+  ent_coef: auto
+mode: full
+experiment_name: sac

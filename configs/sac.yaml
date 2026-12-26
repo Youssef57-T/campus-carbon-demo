@@ -1,0 +1,31 @@
+# SAC, central agent controlling all 6 buildings (18 continuous actions).
+base: base.yaml
+experiment: sac
+algo: SAC
+
+env:
+  hvac_action: residual     # same action parameterisation as PPO (cooling = thermostat x (1 + a))
+
+policy_kwargs:
+  net_arch: [256, 256]
+
+hyperparams:
+  learning_rate: 3.0e-4
+  buffer_size: 200000
+  learning_starts: 2000
+  batch_size: 256
+  tau: 0.005
+  train_freq: 1
+  gradient_steps: 1
+  ent_coef: auto
+
+train:
+  n_envs: 1
+  eval_freq: 10000
+
+modes:
+  smoke:
+    train: {total_timesteps: 3000, eval_freq: 1500}
+    hyperparams: {learning_starts: 500}
+  full:
+    train: {total_timesteps: 150000, eval_freq: 10000}

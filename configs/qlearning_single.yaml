@@ -1,0 +1,23 @@
+# Tabular Q-learning, single building, 125 discrete actions.
+base: single_base.yaml
+experiment: qlearning_single
+algo: qlearning
+
+qlearning:
+  lr: 0.1                      # alpha_Q
+  eps_start: 1.0
+  eps_end: 0.05
+  eps_decay_fraction: 0.25     # same schedule as DQN
+  hour_blocks: 6               # 4-hour blocks
+  ci_bins: 3                   # carbon-intensity terciles of the training window (ci_edges: [...] to fix them)
+  soc_edges: [0.3333, 0.6667]  # battery SoC bins
+  temp_edges: [-0.5, 1.0, 2.0] # (indoor - set point) bins [degC]; [] disables the temperature feature
+
+train:
+  eval_freq: 10000
+
+modes:
+  smoke:
+    train: {total_timesteps: 3000, eval_freq: 1000}
+  full:
+    train: {total_timesteps: 150000, eval_freq: 10000}

@@ -1,0 +1,16 @@
+# PPO-Lagrangian (stretch): lambda is a Lagrange multiplier updated after every rollout.
+base: ppo.yaml
+experiment: ppo_lagrangian
+
+lagrangian:
+  budget: auto            # = no-control mean occupied discomfort per step on the training window x budget_factor
+  budget_factor: 1.0
+  lambda_init: 1.0
+  eta: 0.5                # dual step size eta_lambda
+  lambda_max: 50.0
+
+modes:
+  smoke:
+    train: {total_timesteps: 4096, eval_freq: 2048}
+  full:
+    train: {total_timesteps: 300000, eval_freq: 10240}

@@ -1,0 +1,10 @@
+# Egypt variant dataset (built by data/build_egypt_variant.py). Same row-based train/validation/test split as the
+# primary dataset; calendar labels are June 1 - Aug 31, 2025 (Africa/Cairo).
+base: base.yaml
+experiment: egypt_base
+baseline_prefix: egypt_
+
+dataset:
+  schema: data/egypt/schema.json
+  key: egypt
+  start_date: "2025-06-01"

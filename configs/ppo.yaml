@@ -1,0 +1,30 @@
+# PPO (main model), central agent controlling all 6 buildings (18 continuous actions).
+base: base.yaml
+experiment: ppo
+algo: PPO
+
+env:
+  hvac_action: residual     # cooling = thermostat action x (1 + a); action 0 = no-control (PROGRESS.md, T10-T12)
+
+policy_kwargs:
+  net_arch: {pi: [256, 256], vf: [256, 256]}
+  log_std_init: -1.0        # initial action std 0.37 (std 1 + clipping caused a deterministic-policy collapse, T0-T3)
+
+hyperparams:
+  learning_rate: 3.0e-4
+  n_steps: 2048
+  batch_size: 256
+  n_epochs: 10
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+
+train:
+  n_envs: 1
+  eval_freq: 10240          # validation episode every 5 PPO rollouts
+
+modes:
+  smoke:
+    train: {total_timesteps: 4096, eval_freq: 2048}
+  full:
+    train: {total_timesteps: 300000, eval_freq: 10240}

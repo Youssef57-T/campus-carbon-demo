@@ -1,0 +1,61 @@
+# Base configuration shared by every experiment. Experiment YAMLs set `base: base.yaml` and override keys.
+# Every path is relative to the repository root unless absolute.
+experiment: base
+
+paths:
+  results: results
+
+dataset:
+  # CityLearn dataset name (see `citylearn list_datasets`) OR path to a schema.json.
+  schema: citylearn_challenge_2023_phase_3_1
+  # Short key used to name dataset-dependent artefacts such as results/alpha/<key>.json
+  key: primary
+  # null = all buildings in the schema; or a list of building names, e.g. [Building_1]
+  buildings: null
+  # The schema enables stochastic power outages; we disable them so runs are comparable (see data/README.md)
+  simulate_power_outage: false
+  # Calendar date of data row 0, used only for timestamps in logs/figures. The dataset has no year; row 0 has
+  # day_type 2 (Tuesday, CityLearn uses 1=Monday..7=Sunday) on June 1 -> 2021 is the matching recent year.
+  start_date: "2021-06-01"
+
+# Time-based split (inclusive time-step indices into the dataset rows). Never random.
+#   rows 0..1295    June 1 - July 24   (54 days) -> training
+#   rows 1296..1463 July 25 - July 31  (7 days)  -> validation (end of the training period, held out from training)
+#   rows 1464..2207 August 1 - 31      (31 days) -> test
+periods:
+  train: [0, 1295]
+  validation: [1296, 1463]
+  test: [1464, 2207]
+  # Observation min-max limits are always taken from this window so all splits share one normalisation
+  normalization: [0, 1295]
+
+env:
+  central_agent: true
+  # Training episodes: random start points inside the training window, this many time steps long (one week).
+  # null -> one episode covering the whole training window.
+  episode_time_steps: 168
+  random_episode_split: true
+  rolling_episode_split: true
+  # CityLearn's per-step electricity provenance ledger is not needed for our KPIs and slows stepping.
+  energy_provenance: false
+
+reward:
+  # alpha: "auto" loads results/alpha/<dataset key>[_<buildings>].json (computed by agents/baselines.py)
+  alpha: auto
+  lam: 1.0        # lambda, comfort weight
+  beta: 2.0       # comfort band half-width around the set point [degC]
+  mu: 0.01        # action-smoothness weight
+  scale: 1.0      # optional global reward scale (tuning knob, 1.0 = paper definition)
+
+gamma: 0.99
+seeds: [0, 1, 2]
+
+evaluation:
+  split: test
+  # Comfort band [degC] passed to evaluate_v2 (kept equal to reward.beta)
+  comfort_band: 2.0
+  # Success criterion: PPO discomfort ratio may exceed no-control's by at most this many percentage points
+  discomfort_budget_pp: 5.0
+
+train:
+  torch_threads: 1

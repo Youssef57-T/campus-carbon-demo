@@ -1,0 +1,12 @@
+# Single-building setting for the discrete-action methods (Phase 2).
+# Uses a single-building schema (CityLearn `buildings=[...]`), so alpha and baselines are recomputed for it.
+base: base.yaml
+experiment: single_base
+baseline_prefix: single_       # baselines evaluated in this setting are saved as results/single_<baseline>/
+
+dataset:
+  buildings: [Building_1]      # 99% occupied hours, all three devices (DHW tank, battery, heat pump)
+
+discrete:
+  levels: [-1.0, -0.5, 0.0, 0.5, 1.0]   # per device, in the rescaled [-1, 1] action space
+  max_actions: 125                       # 5 levels ^ 3 devices

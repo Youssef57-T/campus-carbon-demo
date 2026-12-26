@@ -1,0 +1,15 @@
+# Sensitivity of the best PPO model and the baselines to perturbed test data (primary dataset).
+base: base.yaml
+experiment: sensitivity
+
+sensitivity:
+  perturbations: [temp_plus2, load_plus20, load_minus20, ci_constant]
+  baselines: [no_control, rule_based]
+  models: [ppo]                # training-run experiment names under results/ (best configuration)
+
+modes:
+  smoke:
+    sensitivity: {models: [ppo_smoke]}
+    seeds: [0]
+  full:
+    sensitivity: {models: [ppo]}

@@ -1,0 +1,9 @@
+# Best PPO configuration (configs/ppo.yaml) retrained on the Egypt variant.
+base: ppo.yaml
+experiment: egypt_ppo
+baseline_prefix: egypt_
+
+dataset:
+  schema: data/egypt/schema.json
+  key: egypt
+  start_date: "2025-06-01"

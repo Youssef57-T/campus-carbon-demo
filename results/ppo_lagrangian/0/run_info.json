@@ -1,0 +1,6 @@
+{
+  "algo": "PPO",
+  "seed": 0,
+  "prefer_model": "final",
+  "variant": "lagrangian"
+}

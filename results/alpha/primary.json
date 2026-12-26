@@ -1,0 +1,13 @@
+{
+  "alpha": 0.3260344068959494,
+  "mean_carbon_kg_per_step": 3.0671609463572347,
+  "mean_discomfort_degc_per_step": 0.3756209620177516,
+  "steps": 1295,
+  "window": [
+    0,
+    1295
+  ],
+  "dataset": "citylearn_challenge_2023_phase_3_1",
+  "buildings": null,
+  "controller": "no_control"
+}

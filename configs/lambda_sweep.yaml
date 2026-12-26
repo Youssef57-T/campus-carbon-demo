@@ -1,0 +1,12 @@
+# PPO lambda sweep (CO2 vs discomfort trade-off). Same PPO settings as configs/ppo.yaml; one run per (lambda, seed).
+base: ppo.yaml
+experiment: ppo_sweep
+
+sweep:
+  lambdas: [0.1, 0.5, 1.0, 2.0, 5.0]
+
+modes:
+  smoke:
+    train: {total_timesteps: 2048, eval_freq: 2048}
+  full:
+    train: {total_timesteps: 300000, eval_freq: 10240}
